@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS Reading Studio — 7 Questions</title>
+  <title>IELTS Reading Studio — Water Hyacinth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -644,8 +644,8 @@
   <!-- 1. START VIEW -->
   <section class="view active" id="startView">
     <div class="start-card">
-      <div class="pill">IELTS Reading Practice • 7 Questions</div>
-      <h1>Academic Reading Test</h1>
+      <div class="pill">IELTS Reading • Questions 1–7</div>
+      <h1>The Water Hyacinth in Kenya</h1>
       <p class="lead">
         Введи своё имя, нажми старт и пройди тест за <b>10 минут</b>. В конце появится примерный балл IELTS, разбор всех 7 вопросов и готовый отчёт.
       </p>
@@ -677,9 +677,9 @@
       </div>
 
       <div class="rules-box">
-        <div class="rule-line"><span class="tfng-tag">TRUE</span><span>If the statement agrees with the information in the text.</span></div>
-        <div class="rule-line"><span class="tfng-tag">FALSE</span><span>If the statement contradicts the information in the text.</span></div>
-        <div class="rule-line"><span class="tfng-tag">NOT GIVEN</span><span>If there is no information on this in the text.</span></div>
+        <div class="rule-line"><span class="tfng-tag">TRUE</span><span>if the statement agrees with the information</span></div>
+        <div class="rule-line"><span class="tfng-tag">FALSE</span><span>if the statement contradicts the information</span></div>
+        <div class="rule-line"><span class="tfng-tag">NOT GIVEN</span><span>if there is no information on this</span></div>
       </div>
 
       <button type="button" class="btn-primary" onclick="beginTest()">Начать тест (10:00)</button>
@@ -691,7 +691,7 @@
     <div class="split">
       <article class="panel passage-sticky">
         <div class="passage-bar">
-          <span class="pill" style="margin:0;">Reading Passage</span>
+          <span class="pill" style="margin:0;">Reading Passage 1</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="mini-btn" onclick="zoomText(-1)">A−</button>
             <button type="button" class="mini-btn" onclick="zoomText(1)">A+</button>
@@ -705,15 +705,15 @@
         </div>
 
         <div class="passage-text" id="passageBox">
-          <h2>How Commuters Are Changing City Transport</h2>
+          <h2>The problems and benefits created by the spread of the water hyacinth in Kenya</h2>
           <p>
-            Over the past decade, many mid-sized cities have tried to ease traffic congestion not by widening roads, but by encouraging short trips on bicycles and shared e-scooters. Municipal planners argue that building wider highways often attracts more cars within a few years, whereas protected bike lanes give residents a predictable travel time during rush hour.
+            In east Africa the plant arrived with Belgian colonists in Rwanda, who liked the look of its glossy leaves and delicate purple flowers floating in their ponds. But by the 1980s, it had 'escaped' out of the country via the Kagera river and made its way downstream to Lake Victoria. There, with no natural predators and perfect temperature conditions, the plant began spreading in the open water, blocking fishing routes and providing a new habitat for disease-carrying mosquitoes.
           </p>
           <p>
-            However, micro-mobility has faced practical pushback. In several districts, parked scooters block narrow pavements, and cyclists complain that painted lanes without physical barriers are ignored by delivery vans. Winter weather also limits year-round cycling in colder regions, leaving buses and suburban trains essential for longer daily commutes.
+            For the women who smoke fish from the lake to sell it has meant declining income, as the boats that once brought the fish to shore by the hundreds struggle to navigate through the mass of plants. But water hyacinth isn't their only headache. In order to smoke the fish that they buy, they must gather huge quantities of firewood, sometimes walking as far as 10km each way to collect enough to complete their work. And each day as they cook, they breathe in the thick, grey smoke. About three out of four families in Kenya depend on wood or charcoal to cook their daily meals, and the rate is even higher in rural areas, Kenya's latest demographic and health survey shows. Using solid fuels like these for cooking increases indoor pollution. The World Health Organization estimates that about 14,300 Kenyans die annually as a result of indoor air pollution - most of which is caused by cooking and heating sources.
           </p>
           <p>
-            To make public transit more attractive, some transport authorities have introduced unified fare cards that work across buses, trams, and metro lines. Early surveys suggest riders value seamless transfers more than minor ticket discounts, though upgrading older stations remains costly and takes years to complete.
+            Some years ago, on the shores of Lake Victoria, huge piles of water hyacinth that villagers had taken out of the water in an attempt to clear it were a common sight. But buried in those decaying waxy leaves was a renewable energy gold mine. It turns out the floating plant isn't just good at spreading - its foliage also contains a high ratio of carbon to nitrogen. It's a magic combination that has captivated researchers' imaginations since as early as the 1980s when, across the world, they began to explore its potential as a biofuel. Just about 4kg of the dried plant would be enough to cater for a large family's daily energy needs, early research predicted.
           </p>
         </div>
       </article>
@@ -726,7 +726,7 @@
 
         <form id="testForm">
           <div class="q-card" id="qcard-1">
-            <p class="q-text"><b>1.</b> Widening city roads has always solved traffic congestion over the long term.</p>
+            <p class="q-text"><b>1.</b> Water hyacinth was introduced as a decorative plant in east Africa.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q1" value="TRUE" onchange="markAnswered(1)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q1" value="FALSE" onchange="markAnswered(1)">FALSE</label>
@@ -735,7 +735,7 @@
           </div>
 
           <div class="q-card" id="qcard-2">
-            <p class="q-text"><b>2.</b> Protected bicycle lanes can help commuters predict how long a rush-hour trip will take.</p>
+            <p class="q-text"><b>2.</b> Fishermen took some water hyacinth plants to Lake Victoria.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q2" value="TRUE" onchange="markAnswered(2)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q2" value="FALSE" onchange="markAnswered(2)">FALSE</label>
@@ -744,7 +744,7 @@
           </div>
 
           <div class="q-card" id="qcard-3">
-            <p class="q-text"><b>3.</b> Parked e-scooters have caused problems on sidewalks in some areas.</p>
+            <p class="q-text"><b>3.</b> It is now difficult to force boats through the thick water hyacinth on Lake Victoria.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q3" value="TRUE" onchange="markAnswered(3)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q3" value="FALSE" onchange="markAnswered(3)">FALSE</label>
@@ -753,7 +753,7 @@
           </div>
 
           <div class="q-card" id="qcard-4">
-            <p class="q-text"><b>4.</b> Delivery vans are legally banned from using streets that have painted bike lanes.</p>
+            <p class="q-text"><b>4.</b> Chemicals produced by the water hyacinth plants are affecting the numbers of fish in Lake Victoria.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q4" value="TRUE" onchange="markAnswered(4)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q4" value="FALSE" onchange="markAnswered(4)">FALSE</label>
@@ -762,7 +762,7 @@
           </div>
 
           <div class="q-card" id="qcard-5">
-            <p class="q-text"><b>5.</b> Cold winter weather can make cycling less convenient throughout the whole year.</p>
+            <p class="q-text"><b>5.</b> Cooking with charcoal has been proved to be even worse for people's health than cooking with wood.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q5" value="TRUE" onchange="markAnswered(5)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q5" value="FALSE" onchange="markAnswered(5)">FALSE</label>
@@ -771,7 +771,7 @@
           </div>
 
           <div class="q-card" id="qcard-6">
-            <p class="q-text"><b>6.</b> Unified fare cards have already reduced monthly transport spending for most students.</p>
+            <p class="q-text"><b>6.</b> People found it impossible to remove much water hyacinth from Lake Victoria.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q6" value="TRUE" onchange="markAnswered(6)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q6" value="FALSE" onchange="markAnswered(6)">FALSE</label>
@@ -780,7 +780,7 @@
           </div>
 
           <div class="q-card" id="qcard-7">
-            <p class="q-text"><b>7.</b> Modernizing older transit stations requires significant funding and time.</p>
+            <p class="q-text"><b>7.</b> Scientists started investigating the possibility of using water hyacinth to generate biogas in the last century.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q7" value="TRUE" onchange="markAnswered(7)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q7" value="FALSE" onchange="markAnswered(7)">FALSE</label>
@@ -888,23 +888,23 @@
 
   <script>
     const correctAnswers = {
-      q1: "FALSE",
-      q2: "TRUE",
+      q1: "TRUE",
+      q2: "FALSE",
       q3: "TRUE",
       q4: "NOT GIVEN",
-      q5: "TRUE",
-      q6: "NOT GIVEN",
+      q5: "NOT GIVEN",
+      q6: "FALSE",
       q7: "TRUE"
     };
 
     const questionList = [
-      "1. Widening city roads has always solved traffic congestion over the long term.",
-      "2. Protected bicycle lanes can help commuters predict how long a rush-hour trip will take.",
-      "3. Parked e-scooters have caused problems on sidewalks in some areas.",
-      "4. Delivery vans are legally banned from using streets that have painted bike lanes.",
-      "5. Cold winter weather can make cycling less convenient throughout the whole year.",
-      "6. Unified fare cards have already reduced monthly transport spending for most students.",
-      "7. Modernizing older transit stations requires significant funding and time."
+      "1. Water hyacinth was introduced as a decorative plant in east Africa.",
+      "2. Fishermen took some water hyacinth plants to Lake Victoria.",
+      "3. It is now difficult to force boats through the thick water hyacinth on Lake Victoria.",
+      "4. Chemicals produced by the water hyacinth plants are affecting the numbers of fish in Lake Victoria.",
+      "5. Cooking with charcoal has been proved to be even worse for people's health than cooking with wood.",
+      "6. People found it impossible to remove much water hyacinth from Lake Victoria.",
+      "7. Scientists started investigating the possibility of using water hyacinth to generate biogas in the last century."
     ];
 
     const TOTAL_SECONDS = 10 * 60;
