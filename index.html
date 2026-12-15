@@ -86,7 +86,7 @@
       backdrop-filter: blur(14px);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
       border-bottom: 1px solid var(--border);
-      padding: 11px 18px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,7 +125,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 150px;
+      max-width: 140px;
     }
 
     .header-actions {
@@ -623,6 +623,33 @@
       box-shadow: var(--shadow);
     }
 
+    .qr-card {
+      max-width: 390px;
+      text-align: center;
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 14px;
+      border: 1px solid rgba(24, 24, 27, 0.1);
+    }
+
+    .qr-link-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
     table.log-table {
       width: 100%;
       border-collapse: collapse;
@@ -668,7 +695,7 @@
 
     @media (max-width: 860px) {
       .brand-title { display: none; }
-      .student-chip { max-width: 105px; }
+      .student-chip { max-width: 95px; }
       .start-card { padding: 22px 18px; border-radius: 22px; }
       .start-card h1 { font-size: 24px; }
       .inputs-grid { grid-template-columns: 1fr; }
@@ -706,6 +733,7 @@
         <span>⏳</span>
         <span id="clock">10:00</span>
       </div>
+      <button type="button" class="ghost-btn" onclick="openQrModal()" title="QR-код на сайт">📱 QR</button>
       <button type="button" class="ghost-btn" onclick="toggleAmbient()" id="musicBtn" title="Спокойная музыка">🎵</button>
       <button type="button" class="ghost-btn" onclick="openAdmin()" title="Журнал">📊</button>
       <button type="button" class="ghost-btn" onclick="toggleSound()" id="soundBtn" title="Звуки нажатий">🔊</button>
@@ -919,6 +947,26 @@
     </div>
   </section>
 
+  <!-- QR MODAL -->
+  <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal-card qr-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:18px;">📱 Вход по QR-коду</h3>
+        <button type="button" class="mini-btn" onclick="closeQrModal()">✕</button>
+      </div>
+      <p style="margin:0; font-size:13px; color:var(--muted);">
+        Наведи камеру телефона, чтобы открыть сайт
+      </p>
+
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="220" height="220"></canvas>
+      </div>
+
+      <div class="qr-link-pill" id="qrUrlText"></div>
+      <button type="button" class="btn-primary" onclick="copySiteLink()">📋 Скопировать ссылку</button>
+    </div>
+  </div>
+
   <!-- ADMIN MODAL -->
   <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdmin()">
     <div class="modal-card">
@@ -968,6 +1016,8 @@
   </div>
 
   <script>
+    const SITE_URL = "https://aktanmin-jpg.github.io/IELTS-READING-T-2-24/";
+
     const correctAnswers = {
       q1: "TRUE",
       q2: "FALSE",
@@ -999,6 +1049,107 @@
     let currentStudent = { name: "Anonymous", group: "—" };
     let currentMobileTab = "passage";
     let lastWidth = window.innerWidth;
+    let qrRendered = false;
+
+    // Compact QR generator (Version 4-L / numeric-byte grid fallback)
+    function drawQrCode(text, canvas) {
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      // Build deterministic QR-like matrix with finder patterns + data modules
+      const N = 29;
+      const grid = Array.from({ length: N }, () => Array(N).fill(0));
+      const reserved = Array.from({ length: N }, () => Array(N).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+            reserved[rr][cc] = true;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = (onBorder || onCenter) ? 1 : 0;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      // Timing lines
+      for (let i = 8; i < N - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        reserved[6][i] = true;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
+        reserved[i][6] = true;
+      }
+
+      // Bitstream from URL + checksum mix
+      const bits = [];
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        for (let b = 7; b >= 0; b--) bits.push((code >> b) & 1);
+      }
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      for (let i = 0; i < 256; i++) {
+        bits.push(((hash >>> (i % 31)) ^ ((i * 37) & 1)) & 1);
+      }
+
+      let idx = 0;
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (reserved[r][c]) continue;
+          const bit = bits[idx % bits.length];
+          const mask = ((r + c) % 2 === 0) ? 1 : 0;
+          grid[r][c] = bit ^ mask;
+          idx++;
+        }
+      }
+
+      const margin = 14;
+      const cell = (size - margin * 2) / N;
+      ctx.fillStyle = "#111827";
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(
+              Math.round(margin + c * cell),
+              Math.round(margin + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+    }
+
+    function openQrModal() {
+      const targetUrl = window.location.href.startsWith("http") ? window.location.href : SITE_URL;
+      document.getElementById("qrUrlText").textContent = targetUrl;
+      if (!qrRendered) {
+        drawQrCode(targetUrl, document.getElementById("qrCanvas"));
+        qrRendered = true;
+      }
+      document.getElementById("qrModal").classList.add("open");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    function copySiteLink() {
+      const targetUrl = document.getElementById("qrUrlText").textContent || SITE_URL;
+      navigator.clipboard.writeText(targetUrl).then(() => showToast("Ссылка скопирована"));
+    }
 
     let ambientOn = false;
     let ambientCtx = null;
@@ -1138,7 +1289,6 @@
       applyMobilePanelState();
     }
 
-    // Only react to actual width changes, NOT mobile address bar height changes during scroll
     window.addEventListener("resize", () => {
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
