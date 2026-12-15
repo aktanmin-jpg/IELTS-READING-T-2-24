@@ -3,20 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS Reading Practice Test</title>
+  <title>IELTS Reading — Soft UI Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
+      /* Soft UI Palette from reference */
+      --cobalt: #2563EB;
+      --cobalt-hover: #1D4ED8;
+      --sky: #60A5FA;
+      --mist: #E2E7FF;
+      --ivory: #F4F2ED;
+      --charcoal: #1F2937;
+      --muted: #6B7280;
+      --card: #FFFFFF;
+      --card-soft: #FAF9F6;
+      --border: rgba(31, 41, 55, 0.08);
+      --shadow-sm: 0 4px 16px rgba(31, 41, 55, 0.04);
+      --shadow-md: 0 12px 32px rgba(31, 41, 55, 0.07);
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --highlight: #FEF08A;
+    }
+
+    body.dark {
+      --ivory: #111827;
+      --charcoal: #F3F4F6;
+      --muted: #9CA3AF;
+      --card: #1F2937;
+      --card-soft: #263042;
+      --mist: rgba(96, 165, 250, 0.18);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --highlight: #854D0E;
     }
 
     * {
@@ -25,416 +48,652 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
       line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 70px;
     }
 
     /* Top Header */
     .topbar {
-      background: #0f172a;
-      color: #fff;
-      padding: 14px 24px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: var(--shadow-sm);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 17px;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
     }
 
-    .badge {
-      background: #ef4444;
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cobalt), var(--sky));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
       font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
+      font-weight: 700;
     }
 
-    .timer-box {
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Soft UI Switch */
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      width: 42px;
+      height: 24px;
+      background: var(--mist);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .switch::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: var(--cobalt);
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    body.dark .switch::after {
+      transform: translateX(18px);
+    }
+
+    .timer-pill {
       display: none;
       align-items: center;
       gap: 8px;
-      background: #1e293b;
+      background: var(--mist);
+      color: var(--cobalt);
       padding: 6px 14px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-weight: 600;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
-      border: 1px solid #334155;
+    }
+
+    body.dark .timer-pill {
+      color: var(--sky);
     }
 
     /* Screens */
     .screen {
       display: none;
-      max-width: 1150px;
-      margin: 30px auto;
+      max-width: 1180px;
+      margin: 28px auto;
       padding: 0 20px;
     }
 
     .screen.active {
       display: block;
-      animation: fadeIn 0.35s ease;
+      animation: fadeUp 0.35s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Start Screen */
-    .start-card {
-      max-width: 680px;
-      margin: 50px auto;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .start-card h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      color: #0f172a;
-    }
-
-    .author-tag {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .info-grid {
+    /* Start Screen (Soft UI Card + Profile Widget) */
+    .start-wrapper {
+      max-width: 720px;
+      margin: 36px auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 24px 0;
-      text-align: center;
+      gap: 20px;
     }
 
-    .info-item {
-      background: #f8fafc;
+    .soft-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 10px;
     }
 
-    .info-item strong {
-      display: block;
-      font-size: 18px;
-      color: var(--primary);
+    .profile-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 28px;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
     }
 
-    .info-item span {
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--mist);
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .profile-meta h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .profile-meta span {
       font-size: 13px;
       color: var(--muted);
     }
 
-    .rules-box {
-      text-align: left;
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 16px 20px;
-      border-radius: 8px;
+    .chip-tag {
+      background: var(--mist);
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    body.dark .chip-tag {
+      color: var(--sky);
+    }
+
+    .start-card h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 26px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .stat-box {
+      background: var(--card-soft);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    body.dark .stat-box strong {
+      color: var(--sky);
+    }
+
+    .stat-box span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .guide-list {
+      background: var(--card-soft);
+      border-radius: 18px;
+      padding: 20px 24px;
       margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .guide-list-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
       font-size: 14px;
     }
 
-    .rules-box ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
+    .guide-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--mist);
+      color: var(--cobalt);
+      min-width: 78px;
+      text-align: center;
     }
 
+    /* Soft UI Buttons */
     .btn-primary {
-      background: var(--primary);
+      background: var(--cobalt);
       color: #fff;
       border: none;
       padding: 14px 32px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      border-radius: 10px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      transition: all 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--cobalt-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-secondary {
+      background: var(--mist);
+      color: var(--cobalt);
+      border: none;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    /* Split Test Layout */
+    body.dark .btn-secondary {
+      color: var(--sky);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    /* Test Layout */
     .test-layout {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 24px;
       align-items: start;
     }
 
-    .panel {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 28px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    }
-
-    .passage-panel {
+    .passage-card {
       position: sticky;
-      top: 80px;
-      max-height: calc(100vh - 110px);
+      top: 82px;
+      max-height: calc(100vh - 155px);
       overflow-y: auto;
+      padding: 30px;
+      border-radius: 24px;
     }
 
-    .passage-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .passage-panel h2 {
-      margin-top: 0;
-      font-size: 22px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-
-    .passage-panel p {
-      margin-bottom: 16px;
-      font-size: 15.5px;
-      color: #1e293b;
-    }
-
-    /* Questions */
-    .q-header {
+    .passage-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .progress-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-      background: #eff6ff;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .question-card {
+    .mini-btn {
+      background: var(--card-soft);
       border: 1px solid var(--border);
+      color: var(--charcoal);
       border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: #fcfdff;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .question-card p {
-      margin: 0 0 12px;
+    .mini-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .passage-body h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .passage-body p {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    mark.user-hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Floating Highlight Tooltip */
+    #hlTooltip {
+      position: fixed;
+      display: none;
+      background: #1F2937;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* Questions Column */
+    .questions-card {
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .q-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .q-item.answered {
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .q-text {
+      margin: 0 0 14px;
       font-size: 15px;
     }
 
-    .options-row {
+    .pill-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .option-pill {
+    .pill-label {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 6px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      background: #fff;
+      cursor: pointer;
       transition: all 0.15s ease;
       user-select: none;
     }
 
-    .option-pill:hover {
-      border-color: var(--primary);
-      background: #f8fafc;
+    .pill-label:hover {
+      border-color: var(--sky);
     }
 
-    .option-pill input {
-      accent-color: var(--primary);
-      margin: 0;
+    .pill-label input {
+      display: none;
     }
 
-    .option-pill:has(input:checked) {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
+    .pill-label:has(input:checked) {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
 
-    .submit-wrap {
-      margin-top: 20px;
-      text-align: right;
+    /* Bottom Navigator Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 95;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--charcoal);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-dot.done {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt);
     }
 
     /* Results Screen */
-    .result-card {
+    .result-wrapper {
       max-width: 760px;
-      margin: 30px auto;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 36px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      margin: 24px auto;
     }
 
-    .score-banner {
+    .score-hero {
       text-align: center;
-      padding: 24px;
-      background: #f8fafc;
-      border-radius: 12px;
+      background: var(--card-soft);
+      border-radius: 20px;
+      padding: 28px;
       border: 1px solid var(--border);
       margin-bottom: 24px;
     }
 
-    .score-big {
-      font-size: 44px;
-      font-weight: 800;
-      color: var(--primary);
+    .band-pill {
+      display: inline-block;
+      background: var(--mist);
+      color: var(--cobalt);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    body.dark .band-pill {
+      color: var(--sky);
+    }
+
+    .big-score {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--cobalt);
       line-height: 1.1;
     }
 
-    .score-meta {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 14px;
+    body.dark .big-score {
+      color: var(--sky);
     }
 
-    .review-item {
-      padding: 14px 16px;
-      border-radius: 10px;
+    .review-card {
+      padding: 16px 18px;
+      border-radius: 16px;
       margin-bottom: 12px;
       border: 1px solid var(--border);
     }
 
-    .review-item.correct {
+    .review-card.ok {
       background: var(--green-bg);
-      border-color: #86efac;
+      color: #14532D;
     }
 
-    .review-item.wrong {
+    .review-card.bad {
       background: var(--red-bg);
-      border-color: #fca5a5;
+      color: #7F1D1D;
     }
 
-    .review-status {
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    .review-item.correct .review-status { color: var(--green); }
-    .review-item.wrong .review-status { color: var(--red); }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-      border: none;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 16px;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
     }
 
     @media (max-width: 860px) {
-      .test-layout {
-        grid-template-columns: 1fr;
-      }
-      .passage-panel {
-        position: static;
-        max-height: none;
-      }
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
+      .test-layout { grid-template-columns: 1fr; }
+      .passage-card { position: static; max-height: none; }
+      .stats-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
+  <canvas id="confettiCanvas"></canvas>
+  <div id="hlTooltip" onclick="applyHighlight()">Highlight</div>
+
+  <!-- Topbar -->
   <header class="topbar">
     <div class="brand">
-      <span class="badge">IELTS</span>
-      <span>Academic Reading Practice</span>
+      <span class="brand-dot">IR</span>
+      <span>IELTS Reading Studio</span>
     </div>
-    <div class="timer-box" id="timerBox">
-      <span>Time:</span>
-      <span id="timerDisplay">00:00</span>
+
+    <div class="top-controls">
+      <div class="timer-pill" id="timerPill">
+        <span>⏱</span>
+        <span id="timerText">00:00</span>
+      </div>
+
+      <label class="switch-wrap" onclick="toggleTheme()">
+        <span id="themeLabel">Calm Light</span>
+        <div class="switch"></div>
+      </label>
     </div>
   </header>
 
   <!-- SCREEN 1: START -->
   <section class="screen active" id="startScreen">
-    <div class="start-card">
-      <div class="author-tag">Created by: [Твоё имя и фамилия] • Group [Твоя группа]</div>
-      <h1>IELTS Reading Practice Test</h1>
-      <p style="color: #475569;">Read the passage carefully and decide whether the statements below agree with the information given in the text.</p>
-
-      <div class="info-grid">
-        <div class="info-item">
-          <strong>7</strong>
-          <span>Questions</span>
+    <div class="start-wrapper">
+      <!-- Profile / Author Card (Soft UI style) -->
+      <div class="profile-strip">
+        <div class="profile-left">
+          <div class="avatar-circle">MA</div>
+          <div class="profile-meta">
+            <h4>[Твоё имя и фамилия]</h4>
+            <span>Group [Твоя группа] • Original IELTS Practice Task</span>
+          </div>
         </div>
-        <div class="info-item">
-          <strong>T / F / NG</strong>
-          <span>Question Type</span>
-        </div>
-        <div class="info-item">
-          <strong>~10 min</strong>
-          <span>Recommended Time</span>
-        </div>
+        <span class="chip-tag">True / False / Not Given</span>
       </div>
 
-      <div class="rules-box">
-        <strong>Instructions:</strong>
-        <ul>
-          <li><b>TRUE</b> — if the statement agrees with the information in the text.</li>
-          <li><b>FALSE</b> — if the statement contradicts the information in the text.</li>
-          <li><b>NOT GIVEN</b> — if there is no information on this in the text.</li>
-        </ul>
-      </div>
+      <!-- Main Welcome Card -->
+      <div class="soft-card start-card">
+        <h1>IELTS Reading Practice Test</h1>
+        <p class="subtitle">Read the passage carefully, highlight key evidence in the text if needed, and evaluate statements 1–7.</p>
 
-      <button class="btn-primary" onclick="startTest()">Start Reading</button>
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>7</strong>
+            <span>Questions</span>
+          </div>
+          <div class="stat-box">
+            <strong>~10 min</strong>
+            <span>Target Pace</span>
+          </div>
+          <div class="stat-box">
+            <strong>Highlighter</strong>
+            <span>Built-in Tool</span>
+          </div>
+        </div>
+
+        <div class="guide-list">
+          <div class="guide-list-title">How to answer</div>
+          <div class="guide-item">
+            <span class="guide-badge">TRUE</span>
+            <span>The statement agrees with the information given in the passage.</span>
+          </div>
+          <div class="guide-item">
+            <span class="guide-badge">FALSE</span>
+            <span>The statement contradicts the information given in the passage.</span>
+          </div>
+          <div class="guide-item">
+            <span class="guide-badge">NOT GIVEN</span>
+            <span>There is no information on this in the passage.</span>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <button class="btn-primary" onclick="startReading()">Start Reading →</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -442,114 +701,137 @@
   <section class="screen" id="testScreen">
     <div class="test-layout">
       <!-- Left: Reading Passage -->
-      <article class="panel passage-panel">
-        <div class="passage-label">Reading Passage</div>
-        <h2>[Заголовок твоего текста]</h2>
-        <p>[Первый абзац твоего текста...]</p>
-        <p>[Второй абзац твоего текста...]</p>
-        <p>[Третий абзац твоего текста...]</p>
+      <article class="soft-card passage-card">
+        <div class="passage-toolbar">
+          <span class="chip-tag">Reading Passage</span>
+          <div class="tool-group">
+            <button type="button" class="mini-btn" onclick="changeFontSize(-1)" title="Decrease text size">A−</button>
+            <button type="button" class="mini-btn" onclick="changeFontSize(1)" title="Increase text size">A+</button>
+            <button type="button" class="mini-btn" onclick="clearHighlights()" title="Remove all highlights">Clear Marks</button>
+          </div>
+        </div>
+
+        <div class="passage-body" id="passageBody">
+          <h2>[Заголовок твоего текста]</h2>
+          <p>[Первый абзац твоего текста...]</p>
+          <p>[Второй абзац твоего текста...]</p>
+          <p>[Третий абзац твоего текста...]</p>
+        </div>
       </article>
 
-      <!-- Right: Questions -->
-      <div class="panel">
-        <div class="q-header">
-          <h3 style="margin: 0;">Questions 1–7</h3>
-          <span class="progress-text" id="progressText">Answered: 0 / 7</span>
+      <!-- Right: Questions 1-7 -->
+      <div class="soft-card questions-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <h3 style="margin:0; font-size:20px;">Questions 1–7</h3>
+          <span class="chip-tag" id="progressBadge">0 / 7 completed</span>
         </div>
 
         <form id="quizForm">
-          <div class="question-card">
-            <p><b>1.</b> [Текст первого утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q1" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q1" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q1" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q1">
+            <p class="q-text"><b>1.</b> [Текст первого утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q1" value="TRUE" onchange="onSelectAnswer(1)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q1" value="FALSE" onchange="onSelectAnswer(1)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q1" value="NOT GIVEN" onchange="onSelectAnswer(1)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>2.</b> [Текст второго утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q2" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q2" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q2" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q2">
+            <p class="q-text"><b>2.</b> [Текст второго утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q2" value="TRUE" onchange="onSelectAnswer(2)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q2" value="FALSE" onchange="onSelectAnswer(2)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q2" value="NOT GIVEN" onchange="onSelectAnswer(2)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>3.</b> [Текст третьего утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q3" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q3" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q3" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q3">
+            <p class="q-text"><b>3.</b> [Текст третьего утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q3" value="TRUE" onchange="onSelectAnswer(3)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q3" value="FALSE" onchange="onSelectAnswer(3)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q3" value="NOT GIVEN" onchange="onSelectAnswer(3)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>4.</b> [Текст четвёртого утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q4" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q4" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q4" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q4">
+            <p class="q-text"><b>4.</b> [Текст четвёртого утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q4" value="TRUE" onchange="onSelectAnswer(4)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q4" value="FALSE" onchange="onSelectAnswer(4)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q4" value="NOT GIVEN" onchange="onSelectAnswer(4)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>5.</b> [Текст пятого утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q5" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q5" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q5" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q5">
+            <p class="q-text"><b>5.</b> [Текст пятого утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q5" value="TRUE" onchange="onSelectAnswer(5)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q5" value="FALSE" onchange="onSelectAnswer(5)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q5" value="NOT GIVEN" onchange="onSelectAnswer(5)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>6.</b> [Текст шестого утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q6" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q6" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q6" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q6">
+            <p class="q-text"><b>6.</b> [Текст шестого утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q6" value="TRUE" onchange="onSelectAnswer(6)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q6" value="FALSE" onchange="onSelectAnswer(6)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q6" value="NOT GIVEN" onchange="onSelectAnswer(6)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="question-card">
-            <p><b>7.</b> [Текст седьмого утверждения]</p>
-            <div class="options-row">
-              <label class="option-pill"><input type="radio" name="q7" value="TRUE" onchange="updateProgress()"> TRUE</label>
-              <label class="option-pill"><input type="radio" name="q7" value="FALSE" onchange="updateProgress()"> FALSE</label>
-              <label class="option-pill"><input type="radio" name="q7" value="NOT GIVEN" onchange="updateProgress()"> NOT GIVEN</label>
+          <div class="q-item" id="card-q7">
+            <p class="q-text"><b>7.</b> [Текст седьмого утверждения]</p>
+            <div class="pill-options">
+              <label class="pill-label"><input type="radio" name="q7" value="TRUE" onchange="onSelectAnswer(7)"> TRUE</label>
+              <label class="pill-label"><input type="radio" name="q7" value="FALSE" onchange="onSelectAnswer(7)"> FALSE</label>
+              <label class="pill-label"><input type="radio" name="q7" value="NOT GIVEN" onchange="onSelectAnswer(7)"> NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="submit-wrap">
-            <button type="button" class="btn-primary" onclick="finishTest()">Submit & Check Results</button>
+          <div style="text-align: right; margin-top: 22px;">
+            <button type="button" class="btn-primary" onclick="finishReading()">Finish & See Results</button>
           </div>
         </form>
       </div>
     </div>
   </section>
 
+  <!-- Floating Bottom Question Navigator -->
+  <div class="bottom-nav" id="bottomNav">
+    <span style="font-size:12px; color:var(--muted); font-weight:600; margin-right:4px;">Jump:</span>
+    <button type="button" class="nav-dot" id="dot-1" onclick="jumpToQ(1)">1</button>
+    <button type="button" class="nav-dot" id="dot-2" onclick="jumpToQ(2)">2</button>
+    <button type="button" class="nav-dot" id="dot-3" onclick="jumpToQ(3)">3</button>
+    <button type="button" class="nav-dot" id="dot-4" onclick="jumpToQ(4)">4</button>
+    <button type="button" class="nav-dot" id="dot-5" onclick="jumpToQ(5)">5</button>
+    <button type="button" class="nav-dot" id="dot-6" onclick="jumpToQ(6)">6</button>
+    <button type="button" class="nav-dot" id="dot-7" onclick="jumpToQ(7)">7</button>
+  </div>
+
   <!-- SCREEN 3: RESULTS -->
   <section class="screen" id="resultScreen">
-    <div class="result-card">
-      <h2 style="margin-top: 0; text-align: center;">Test Summary</h2>
+    <div class="result-wrapper">
+      <div class="soft-card">
+        <div class="score-hero">
+          <div class="band-pill" id="bandEstimate">Estimated Reading Band: 7.5</div>
+          <div class="big-score" id="finalScore">0 / 7</div>
+          <p id="finalStats" style="color:var(--muted); margin:10px 0 0; font-size:14.5px;">Time: 00:00 • Accuracy: 0%</p>
+        </div>
 
-      <div class="score-banner">
-        <div class="score-big" id="finalScore">0 / 7</div>
-        <div class="score-meta" id="finalMeta">Time spent: 00:00 • Accuracy: 0%</div>
-      </div>
+        <h3 style="margin-bottom:14px;">Detailed Answer Review</h3>
+        <div id="reviewContainer"></div>
 
-      <h3>Answer Review</h3>
-      <div id="reviewList"></div>
-
-      <div style="text-align: center;">
-        <button class="btn-secondary" onclick="restartTest()">Try Again</button>
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:24px;">
+          <button type="button" class="btn-secondary" onclick="retryTest()">Retake Test</button>
+        </div>
       </div>
     </div>
   </section>
 
   <script>
-    // Укажи правильные ответы (TRUE, FALSE или NOT GIVEN)
+    // 1. Укажи правильные ответы: "TRUE", "FALSE" или "NOT GIVEN"
     const correctAnswers = {
       q1: "TRUE",
       q2: "FALSE",
@@ -560,8 +842,8 @@
       q7: "TRUE"
     };
 
-    // Повтори текст вопросов для экрана разбора результатов
-    const questionTexts = [
+    // 2. Повтори текст вопросов для финального разбора
+    const statements = [
       "1. [Текст первого утверждения]",
       "2. [Текст второго утверждения]",
       "3. [Текст третьего утверждения]",
@@ -572,79 +854,196 @@
     ];
 
     let seconds = 0;
-    let timerInterval = null;
+    let timer = null;
+    let currentFontSize = 16;
 
-    function formatTime(sec) {
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeLabel").textContent = isDark ? "Dark Mode" : "Calm Light";
+    }
+
+    function switchScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.getElementById("bottomNav").style.display = id === "testScreen" ? "flex" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatClock(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
     }
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function startTest() {
+    function startReading() {
       seconds = 0;
-      document.getElementById("timerDisplay").textContent = "00:00";
-      document.getElementById("timerBox").style.display = "flex";
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
+      document.getElementById("timerText").textContent = "00:00";
+      document.getElementById("timerPill").style.display = "flex";
+      clearInterval(timer);
+      timer = setInterval(() => {
         seconds++;
-        document.getElementById("timerDisplay").textContent = formatTime(seconds);
+        document.getElementById("timerText").textContent = formatClock(seconds);
       }, 1000);
-      showScreen("testScreen");
+      switchScreen("testScreen");
     }
 
-    function updateProgress() {
-      let answered = 0;
+    function onSelectAnswer(num) {
+      document.getElementById(`card-q${num}`).classList.add("answered");
+      document.getElementById(`dot-${num}`).classList.add("done");
+
+      let count = 0;
       for (let i = 1; i <= 7; i++) {
-        if (document.querySelector(`input[name="q${i}"]:checked`)) {
-          answered++;
-        }
+        if (document.querySelector(`input[name="q${i}"]:checked`)) count++;
       }
-      document.getElementById("progressText").textContent = `Answered: ${answered} / 7`;
+      document.getElementById("progressBadge").textContent = `${count} / 7 completed`;
     }
 
-    function finishTest() {
-      clearInterval(timerInterval);
+    function jumpToQ(num) {
+      const el = document.getElementById(`card-q${num}`);
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(21, Math.max(14, currentFontSize + delta));
+      document.querySelectorAll("#passageBody p").forEach(p => {
+        p.style.fontSize = currentFontSize + "px";
+      });
+    }
+
+    // Text Highlighter inside Reading Passage
+    const passageBody = document.getElementById("passageBody");
+    const tooltip = document.getElementById("hlTooltip");
+
+    document.addEventListener("mouseup", () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) {
+        tooltip.style.display = "none";
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      if (passageBody.contains(range.commonAncestorContainer)) {
+        const rect = range.getBoundingClientRect();
+        tooltip.style.left = `${rect.left + rect.width / 2 - 36}px`;
+        tooltip.style.top = `${rect.top - 36}px`;
+        tooltip.style.display = "block";
+      } else {
+        tooltip.style.display = "none";
+      }
+    });
+
+    function applyHighlight() {
+      const sel = window.getSelection();
+      if (!sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement("mark");
+      mark.className = "user-hl";
+      mark.title = "Click to remove highlight";
+      mark.onclick = function() {
+        this.replaceWith(...this.childNodes);
+      };
+      try {
+        range.surroundContents(mark);
+      } catch (e) {
+        // Ignore cross-paragraph complex selections gracefully
+      }
+      sel.removeAllRanges();
+      tooltip.style.display = "none";
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.user-hl").forEach(m => {
+        m.replaceWith(...m.childNodes);
+      });
+    }
+
+    function getBandScore(score) {
+      const map = {
+        7: "9.0 (Expert)",
+        6: "8.0 (Very Good)",
+        5: "7.0 (Good)",
+        4: "6.0 (Competent)",
+        3: "5.0 (Modest)",
+        2: "4.5",
+        1: "4.0",
+        0: "Below 4.0"
+      };
+      return map[score] || "6.0";
+    }
+
+    function finishReading() {
+      clearInterval(timer);
       let score = 0;
-      const reviewList = document.getElementById("reviewList");
-      reviewList.innerHTML = "";
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
 
       for (let i = 1; i <= 7; i++) {
         const key = "q" + i;
-        const selected = document.querySelector(`input[name="${key}"]:checked`);
-        const userAns = selected ? selected.value : "No answer";
-        const rightAns = correctAnswers[key];
-        const isCorrect = userAns === rightAns;
+        const chosen = document.querySelector(`input[name="${key}"]:checked`);
+        const userVal = chosen ? chosen.value : "Skipped";
+        const rightVal = correctAnswers[key];
+        const ok = userVal === rightVal;
+        if (ok) score++;
 
-        if (isCorrect) score++;
-
-        const div = document.createElement("div");
-        div.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
-        div.innerHTML = `
-          <div class="review-status">${isCorrect ? "✓ Correct" : "✕ Incorrect"}</div>
-          <div style="margin-bottom: 6px;">${questionTexts[i - 1]}</div>
-          <div style="font-size: 13.5px;">
-            Your answer: <b>${userAns}</b> | Correct answer: <b>${rightAns}</b>
+        const card = document.createElement("div");
+        card.className = `review-card ${ok ? "ok" : "bad"}`;
+        card.innerHTML = `
+          <div style="font-weight:700; font-size:13px; margin-bottom:4px;">
+            ${ok ? "✓ Correct" : "✕ Incorrect"}
           </div>
+          <div style="margin-bottom:6px; font-size:14.5px;">${statements[i - 1]}</div>
+          <div style="font-size:13px;">Your answer: <b>${userVal}</b> • Correct key: <b>${rightVal}</b></div>
         `;
-        reviewList.appendChild(div);
+        container.appendChild(card);
       }
 
-      const percent = Math.round((score / 7) * 100);
+      const acc = Math.round((score / 7) * 100);
       document.getElementById("finalScore").textContent = `${score} / 7`;
-      document.getElementById("finalMeta").textContent = `Time spent: ${formatTime(seconds)} • Accuracy: ${percent}%`;
-      showScreen("resultScreen");
+      document.getElementById("bandEstimate").textContent = `Estimated Band: ${getBandScore(score)}`;
+      document.getElementById("finalStats").textContent = `Time spent: ${formatClock(seconds)} • Accuracy: ${acc}%`;
+
+      switchScreen("resultScreen");
+      if (score >= 5) launchConfetti();
     }
 
-    function restartTest() {
+    function retryTest() {
       document.getElementById("quizForm").reset();
-      updateProgress();
-      startTest();
+      document.querySelectorAll(".q-item").forEach(el => el.classList.remove("answered"));
+      document.querySelectorAll(".nav-dot").forEach(el => el.classList.remove("done"));
+      document.getElementById("progressBadge").textContent = "0 / 7 completed";
+      clearHighlights();
+      startReading();
+    }
+
+    // Lightweight Confetti Celebration
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#2563EB", "#60A5FA", "#F59E0B", "#10B981", "#EC4899"];
+      const pieces = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        v: Math.random() * 3 + 2
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.v;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
     }
   </script>
 </body>
