@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Reading Studio — Water Hyacinth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -75,7 +79,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Header */
     .header {
       position: sticky;
       top: 0;
@@ -176,7 +179,6 @@
       color: var(--accent);
     }
 
-    /* Views */
     .view {
       display: none;
       max-width: 1220px;
@@ -194,7 +196,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Start Card */
     .start-card {
       max-width: 680px;
       margin: 18px auto;
@@ -344,7 +345,6 @@
       cursor: pointer;
     }
 
-    /* Mobile Switcher (Passage vs Questions) */
     .mobile-tabs {
       display: none;
       position: sticky;
@@ -379,7 +379,6 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
-    /* Split Test */
     .split {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -533,7 +532,6 @@
       box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.42);
     }
 
-    /* Bottom Navigator */
     .jump-bar {
       display: none;
       position: fixed;
@@ -568,7 +566,6 @@
       color: #fff;
     }
 
-    /* Results */
     .result-wrap { max-width: 800px; margin: 18px auto; }
 
     .result-grid {
@@ -600,7 +597,6 @@
     .rev-item.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .rev-item.bad { background: var(--bad-bg); color: var(--bad-ink); }
 
-    /* Admin Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -670,7 +666,6 @@
       z-index: 9999;
     }
 
-    /* Mobile Optimization */
     @media (max-width: 860px) {
       .brand-title { display: none; }
       .student-chip { max-width: 105px; }
@@ -765,10 +760,9 @@
 
   <!-- 2. TEST VIEW -->
   <section class="view" id="testView">
-    <!-- Mobile Tabs -->
     <div class="mobile-tabs" id="mobileTabs">
-      <button type="button" class="m-tab-btn active" id="tabPassageBtn" onclick="setMobileTab('passage')">📖 Текст</button>
-      <button type="button" class="m-tab-btn" id="tabQuestionsBtn" onclick="setMobileTab('questions')">✍️ Вопросы (0/7)</button>
+      <button type="button" class="m-tab-btn active" id="tabPassageBtn" onclick="setMobileTab('passage', true)">📖 Текст</button>
+      <button type="button" class="m-tab-btn" id="tabQuestionsBtn" onclick="setMobileTab('questions', true)">✍️ Вопросы (0/7)</button>
     </div>
 
     <div class="split">
@@ -801,11 +795,11 @@
         </div>
 
         <div style="margin-top:18px; display:none;" id="mobileGoQuestionsWrap">
-          <button type="button" class="btn-primary" onclick="setMobileTab('questions')">Перейти к вопросам →</button>
+          <button type="button" class="btn-primary" onclick="setMobileTab('questions', true)">Перейти к вопросам →</button>
         </div>
       </article>
 
-      <div class="panel mobile-hidden" id="questionsPanel">
+      <div class="panel" id="questionsPanel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <h3 style="margin:0; font-size:19px;">Questions 1–7</h3>
           <span class="pill" style="margin:0;" id="answeredCount">0 / 7 answered</span>
@@ -1004,8 +998,8 @@
     let lastReportText = "";
     let currentStudent = { name: "Anonymous", group: "—" };
     let currentMobileTab = "passage";
+    let lastWidth = window.innerWidth;
 
-    // Calm Ambient Music Generator (Web Audio API)
     let ambientOn = false;
     let ambientCtx = null;
     let ambientInterval = null;
@@ -1017,10 +1011,10 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           ambientCtx = new AudioCtx();
           const chords = [
-            [261.63, 329.63, 392.00], // C major
-            [220.00, 261.63, 329.63], // A minor
-            [174.61, 220.00, 261.63], // F major
-            [196.00, 246.94, 293.66]  // G major
+            [261.63, 329.63, 392.00],
+            [220.00, 261.63, 329.63],
+            [174.61, 220.00, 261.63],
+            [196.00, 246.94, 293.66]
           ];
           let step = 0;
 
@@ -1104,14 +1098,19 @@
       document.getElementById("themeBtn").textContent = dark ? "☀️" : "🌙";
     }
 
-    function setMobileTab(tab) {
-      currentMobileTab = tab;
+    function applyMobilePanelState() {
       const pPanel = document.getElementById("passagePanel");
       const qPanel = document.getElementById("questionsPanel");
       const btnP = document.getElementById("tabPassageBtn");
       const btnQ = document.getElementById("tabQuestionsBtn");
 
-      if (tab === "passage") {
+      if (window.innerWidth > 860) {
+        pPanel.classList.remove("mobile-hidden");
+        qPanel.classList.remove("mobile-hidden");
+        return;
+      }
+
+      if (currentMobileTab === "passage") {
         pPanel.classList.remove("mobile-hidden");
         qPanel.classList.add("mobile-hidden");
         btnP.classList.add("active");
@@ -1122,30 +1121,37 @@
         btnQ.classList.add("active");
         btnP.classList.remove("active");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setMobileTab(tab, shouldScrollTop = false) {
+      currentMobileTab = tab;
+      applyMobilePanelState();
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
     }
 
     function syncResponsiveLayout() {
       const isMobile = window.innerWidth <= 860;
       const goQWrap = document.getElementById("mobileGoQuestionsWrap");
       if (goQWrap) goQWrap.style.display = isMobile ? "block" : "none";
-
-      if (!isMobile) {
-        document.getElementById("passagePanel").classList.remove("mobile-hidden");
-        document.getElementById("questionsPanel").classList.remove("mobile-hidden");
-      } else {
-        setMobileTab(currentMobileTab);
-      }
+      applyMobilePanelState();
     }
 
-    window.addEventListener("resize", syncResponsiveLayout);
+    // Only react to actual width changes, NOT mobile address bar height changes during scroll
+    window.addEventListener("resize", () => {
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        syncResponsiveLayout();
+      }
+    });
 
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       document.getElementById("jumpBar").style.display = id === "testView" ? "flex" : "none";
       if (id === "testView") syncResponsiveLayout();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function fmt(sec) {
@@ -1205,11 +1211,12 @@
 
     function goQ(n) {
       if (window.innerWidth <= 860 && currentMobileTab !== "questions") {
-        setMobileTab("questions");
+        setMobileTab("questions", false);
       }
       setTimeout(() => {
-        document.getElementById(`qcard-${n}`).scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 60);
+        const el = document.getElementById(`qcard-${n}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
     }
 
     function zoomText(delta) {
@@ -1234,6 +1241,7 @@
         const range = sel.getRangeAt(0);
         if (passageBox.contains(range.commonAncestorContainer)) {
           const r = range.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) return;
           hlPop.style.left = `${Math.max(12, r.left + r.width / 2 - 28)}px`;
           hlPop.style.top = `${Math.max(60, r.top - 38)}px`;
           hlPop.style.display = "block";
