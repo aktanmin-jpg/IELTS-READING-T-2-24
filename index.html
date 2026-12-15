@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS Reading Studio — Max Edition</title>
+  <title>IELTS Reading Studio — 7 Questions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +55,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Progress bar at very top */
     .top-progress-track {
       position: fixed;
       top: 0;
@@ -73,7 +72,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Header */
     .header {
       position: sticky;
       top: 0;
@@ -158,14 +156,10 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s;
     }
 
-    .ghost-btn:hover {
-      border-color: var(--accent);
-    }
+    .ghost-btn:hover { border-color: var(--accent); }
 
-    /* Views */
     .view {
       display: none;
       max-width: 1220px;
@@ -183,7 +177,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Start Card */
     .start-card {
       max-width: 700px;
       margin: 28px auto;
@@ -246,12 +239,9 @@
       font-family: inherit;
       font-size: 14.5px;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    .field input:focus {
-      border-color: var(--accent);
-    }
+    .field input:focus { border-color: var(--accent); }
 
     .stats-3 {
       display: grid;
@@ -338,7 +328,6 @@
       cursor: pointer;
     }
 
-    /* Split Test */
     .split {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -417,7 +406,6 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
 
-    /* Notes drawer */
     .notes-box {
       display: none;
       margin-bottom: 18px;
@@ -443,7 +431,6 @@
       outline: none;
     }
 
-    /* Questions */
     .q-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -492,7 +479,6 @@
       box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.42);
     }
 
-    /* Bottom Navigator */
     .jump-bar {
       display: none;
       position: fixed;
@@ -527,7 +513,6 @@
       color: #fff;
     }
 
-    /* Results */
     .result-wrap { max-width: 800px; margin: 22px auto; }
 
     .result-grid {
@@ -559,7 +544,6 @@
     .rev-item.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .rev-item.bad { background: var(--bad-bg); color: var(--bad-ink); }
 
-    /* Admin Modal / Drawer */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -651,8 +635,8 @@
         <span>⏳</span>
         <span id="clock">10:00</span>
       </div>
-      <button type="button" class="ghost-btn" onclick="openAdmin()" title="Журнал результатов">📊 Admin</button>
-      <button type="button" class="ghost-btn" onclick="toggleSound()" id="soundBtn" title="Звук">🔊</button>
+      <button type="button" class="ghost-btn" onclick="openAdmin()">📊 Admin</button>
+      <button type="button" class="ghost-btn" onclick="toggleSound()" id="soundBtn">🔊</button>
       <button type="button" class="ghost-btn" onclick="switchTheme()" id="themeBtn">🌙 Dark</button>
     </div>
   </header>
@@ -660,8 +644,8 @@
   <!-- 1. START VIEW -->
   <section class="view active" id="startView">
     <div class="start-card">
-      <div class="pill">Author: [Твоё имя и фамилия] • Group [Твоя группа]</div>
-      <h1>IELTS Reading Practice</h1>
+      <div class="pill">IELTS Reading Practice • 7 Questions</div>
+      <h1>Academic Reading Test</h1>
       <p class="lead">
         Введи своё имя, нажми старт и пройди тест за <b>10 минут</b>. В конце появится примерный балл IELTS, разбор всех 7 вопросов и готовый отчёт.
       </p>
@@ -669,11 +653,11 @@
       <div class="inputs-grid">
         <div class="field">
           <label for="studentNameInput">Имя студента *</label>
-          <input type="text" id="studentNameInput" placeholder="Например: Айбек / Student Name" maxlength="50" />
+          <input type="text" id="studentNameInput" placeholder="Например: Aktan / Student Name" maxlength="50" />
         </div>
         <div class="field">
           <label for="studentGroupInput">Группа (необязательно)</label>
-          <input type="text" id="studentGroupInput" placeholder="Например: ENG-24" maxlength="25" />
+          <input type="text" id="studentGroupInput" placeholder="Например: LING-24" maxlength="25" />
         </div>
       </div>
 
@@ -693,9 +677,9 @@
       </div>
 
       <div class="rules-box">
-        <div class="rule-line"><span class="tfng-tag">TRUE</span><span>Утверждение полностью соответствует тексту.</span></div>
-        <div class="rule-line"><span class="tfng-tag">FALSE</span><span>Утверждение прямо противоречит тексту.</span></div>
-        <div class="rule-line"><span class="tfng-tag">NOT GIVEN</span><span>В тексте нет информации для проверки.</span></div>
+        <div class="rule-line"><span class="tfng-tag">TRUE</span><span>If the statement agrees with the information in the text.</span></div>
+        <div class="rule-line"><span class="tfng-tag">FALSE</span><span>If the statement contradicts the information in the text.</span></div>
+        <div class="rule-line"><span class="tfng-tag">NOT GIVEN</span><span>If there is no information on this in the text.</span></div>
       </div>
 
       <button type="button" class="btn-primary" onclick="beginTest()">Начать тест (10:00)</button>
@@ -721,10 +705,16 @@
         </div>
 
         <div class="passage-text" id="passageBox">
-          <h2>[Заголовок твоего текста]</h2>
-          <p>[Первый абзац твоего текста...]</p>
-          <p>[Второй абзац твоего текста...]</p>
-          <p>[Третий абзац твоего текста...]</p>
+          <h2>How Commuters Are Changing City Transport</h2>
+          <p>
+            Over the past decade, many mid-sized cities have tried to ease traffic congestion not by widening roads, but by encouraging short trips on bicycles and shared e-scooters. Municipal planners argue that building wider highways often attracts more cars within a few years, whereas protected bike lanes give residents a predictable travel time during rush hour.
+          </p>
+          <p>
+            However, micro-mobility has faced practical pushback. In several districts, parked scooters block narrow pavements, and cyclists complain that painted lanes without physical barriers are ignored by delivery vans. Winter weather also limits year-round cycling in colder regions, leaving buses and suburban trains essential for longer daily commutes.
+          </p>
+          <p>
+            To make public transit more attractive, some transport authorities have introduced unified fare cards that work across buses, trams, and metro lines. Early surveys suggest riders value seamless transfers more than minor ticket discounts, though upgrading older stations remains costly and takes years to complete.
+          </p>
         </div>
       </article>
 
@@ -736,7 +726,7 @@
 
         <form id="testForm">
           <div class="q-card" id="qcard-1">
-            <p class="q-text"><b>1.</b> [Текст первого утверждения]</p>
+            <p class="q-text"><b>1.</b> Widening city roads has always solved traffic congestion over the long term.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q1" value="TRUE" onchange="markAnswered(1)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q1" value="FALSE" onchange="markAnswered(1)">FALSE</label>
@@ -745,7 +735,7 @@
           </div>
 
           <div class="q-card" id="qcard-2">
-            <p class="q-text"><b>2.</b> [Текст второго утверждения]</p>
+            <p class="q-text"><b>2.</b> Protected bicycle lanes can help commuters predict how long a rush-hour trip will take.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q2" value="TRUE" onchange="markAnswered(2)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q2" value="FALSE" onchange="markAnswered(2)">FALSE</label>
@@ -754,7 +744,7 @@
           </div>
 
           <div class="q-card" id="qcard-3">
-            <p class="q-text"><b>3.</b> [Текст третьего утверждения]</p>
+            <p class="q-text"><b>3.</b> Parked e-scooters have caused problems on sidewalks in some areas.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q3" value="TRUE" onchange="markAnswered(3)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q3" value="FALSE" onchange="markAnswered(3)">FALSE</label>
@@ -763,7 +753,7 @@
           </div>
 
           <div class="q-card" id="qcard-4">
-            <p class="q-text"><b>4.</b> [Текст четвёртого утверждения]</p>
+            <p class="q-text"><b>4.</b> Delivery vans are legally banned from using streets that have painted bike lanes.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q4" value="TRUE" onchange="markAnswered(4)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q4" value="FALSE" onchange="markAnswered(4)">FALSE</label>
@@ -772,7 +762,7 @@
           </div>
 
           <div class="q-card" id="qcard-5">
-            <p class="q-text"><b>5.</b> [Текст пятого утверждения]</p>
+            <p class="q-text"><b>5.</b> Cold winter weather can make cycling less convenient throughout the whole year.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q5" value="TRUE" onchange="markAnswered(5)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q5" value="FALSE" onchange="markAnswered(5)">FALSE</label>
@@ -781,7 +771,7 @@
           </div>
 
           <div class="q-card" id="qcard-6">
-            <p class="q-text"><b>6.</b> [Текст шестого утверждения]</p>
+            <p class="q-text"><b>6.</b> Unified fare cards have already reduced monthly transport spending for most students.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q6" value="TRUE" onchange="markAnswered(6)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q6" value="FALSE" onchange="markAnswered(6)">FALSE</label>
@@ -790,7 +780,7 @@
           </div>
 
           <div class="q-card" id="qcard-7">
-            <p class="q-text"><b>7.</b> [Текст седьмого утверждения]</p>
+            <p class="q-text"><b>7.</b> Modernizing older transit stations requires significant funding and time.</p>
             <div class="opts">
               <label class="opt-pill"><input type="radio" name="q7" value="TRUE" onchange="markAnswered(7)">TRUE</label>
               <label class="opt-pill"><input type="radio" name="q7" value="FALSE" onchange="markAnswered(7)">FALSE</label>
@@ -897,26 +887,24 @@
   </div>
 
   <script>
-    // Правильные ответы: "TRUE", "FALSE" или "NOT GIVEN"
     const correctAnswers = {
-      q1: "TRUE",
-      q2: "FALSE",
-      q3: "NOT GIVEN",
-      q4: "TRUE",
-      q5: "FALSE",
+      q1: "FALSE",
+      q2: "TRUE",
+      q3: "TRUE",
+      q4: "NOT GIVEN",
+      q5: "TRUE",
       q6: "NOT GIVEN",
       q7: "TRUE"
     };
 
-    // Текст вопросов для итогового разбора
     const questionList = [
-      "1. [Текст первого утверждения]",
-      "2. [Текст второго утверждения]",
-      "3. [Текст третьего утверждения]",
-      "4. [Текст четвёртого утверждения]",
-      "5. [Текст пятого утверждения]",
-      "6. [Текст шестого утверждения]",
-      "7. [Текст седьмого утверждения]"
+      "1. Widening city roads has always solved traffic congestion over the long term.",
+      "2. Protected bicycle lanes can help commuters predict how long a rush-hour trip will take.",
+      "3. Parked e-scooters have caused problems on sidewalks in some areas.",
+      "4. Delivery vans are legally banned from using streets that have painted bike lanes.",
+      "5. Cold winter weather can make cycling less convenient throughout the whole year.",
+      "6. Unified fare cards have already reduced monthly transport spending for most students.",
+      "7. Modernizing older transit stations requires significant funding and time."
     ];
 
     const TOTAL_SECONDS = 10 * 60;
@@ -927,7 +915,7 @@
     let fontPx = 16;
     let soundOn = true;
     let lastReportText = "";
-    let currentStudent = { name: "Anonymous", group: "-" };
+    let currentStudent = { name: "Anonymous", group: "—" };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -1039,7 +1027,6 @@
       document.getElementById("notesBox").classList.toggle("open");
     }
 
-    // Highlighter
     const passageBox = document.getElementById("passageBox");
     const hlPop = document.getElementById("hlPop");
 
@@ -1161,7 +1148,6 @@
       beginTest();
     }
 
-    // Admin logs in localStorage
     function getLogs() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
       catch (_) { return []; }
