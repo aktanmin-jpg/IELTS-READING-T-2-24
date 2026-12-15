@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS Reading — 10 Min Challenge</title>
+  <title>IELTS Reading Studio — Max Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,30 +14,30 @@
       --surface-2: #FAF8F5;
       --ink: #18181B;
       --muted: #71717A;
-      --cobalt: #2563EB;
-      --cobalt-soft: rgba(37, 99, 235, 0.11);
-      --sky: #38BDF8;
-      --violet: #7C3AED;
+      --accent: #2563EB;
+      --accent-2: #7C3AED;
+      --accent-soft: rgba(37, 99, 235, 0.11);
       --border: rgba(24, 24, 27, 0.08);
-      --shadow: 0 18px 40px -15px rgba(24, 24, 27, 0.10);
+      --shadow: 0 20px 44px -16px rgba(24, 24, 27, 0.11);
       --ok-bg: #DCFCE7;
       --ok-ink: #14532D;
       --bad-bg: #FEE2E2;
       --bad-ink: #7F1D1D;
-      --mark-bg: #FDE047;
+      --mark: #FDE047;
     }
 
     body.dark {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --surface-2: #273549;
+      --bg: #0B1120;
+      --surface: #151E32;
+      --surface-2: #1E293B;
       --ink: #F8FAFC;
       --muted: #94A3B8;
-      --cobalt: #60A5FA;
-      --cobalt-soft: rgba(96, 165, 250, 0.16);
+      --accent: #60A5FA;
+      --accent-2: #A78BFA;
+      --accent-soft: rgba(96, 165, 250, 0.16);
       --border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.45);
-      --mark-bg: #854D0E;
+      --shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.55);
+      --mark: #854D0E;
     }
 
     * { box-sizing: border-box; }
@@ -46,13 +46,31 @@
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.07), transparent 38%),
+        radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.09), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(124, 58, 237, 0.08), transparent 40%),
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
       transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Progress bar at very top */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 200;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
     }
 
     /* Header */
@@ -61,52 +79,66 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
       border-bottom: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 13px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
-    .logo-badge {
-      background: linear-gradient(135deg, var(--cobalt), var(--violet));
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 4px 9px;
       border-radius: 9px;
       letter-spacing: 0.4px;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .student-chip {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
-    .countdown-chip {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
       display: none;
       align-items: center;
-      gap: 8px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-weight: 700;
-      font-size: 14px;
-      padding: 7px 14px;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
-    .countdown-chip.urgent {
+    .timer-pill.urgent {
       background: #FEE2E2;
       color: #DC2626;
       animation: pulse 1s infinite;
@@ -117,156 +149,200 @@
       50% { transform: scale(1.04); }
     }
 
-    .theme-btn {
+    .ghost-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--ink);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.15s;
     }
 
-    /* Screens */
+    .ghost-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Views */
     .view {
       display: none;
-      max-width: 1200px;
-      margin: 28px auto;
+      max-width: 1220px;
+      margin: 26px auto;
       padding: 0 20px;
     }
 
     .view.active {
       display: block;
-      animation: enter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes enter {
+    @keyframes rise {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Start Screen */
-    .start-box {
-      max-width: 680px;
-      margin: 34px auto;
+    /* Start Card */
+    .start-card {
+      max-width: 700px;
+      margin: 28px auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 40px;
+      padding: 38px;
       box-shadow: var(--shadow);
     }
 
-    .pill-top {
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-size: 12.5px;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .start-box h1 {
-      margin: 0 0 12px;
-      font-size: 32px;
+    .start-card h1 {
+      margin: 0 0 10px;
+      font-size: 31px;
       line-height: 1.2;
       letter-spacing: -0.025em;
     }
 
-    .start-desc {
-      margin: 0 0 26px;
+    .lead {
+      margin: 0 0 24px;
       color: var(--muted);
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.6;
     }
 
-    .meta-cards {
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .stats-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
-    .meta-card {
+    .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       text-align: center;
     }
 
-    .meta-card strong {
+    .stat-box strong {
       display: block;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      color: var(--cobalt);
+      color: var(--accent);
     }
 
-    .meta-card span {
-      font-size: 12.5px;
+    .stat-box span {
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .legend {
+    .rules-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 30px;
-      font-size: 14px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
       display: grid;
-      gap: 9px;
+      gap: 8px;
+      font-size: 13.5px;
     }
 
-    .legend div {
+    .rule-line {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .tag-tfng {
+    .tfng-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 7px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
       min-width: 82px;
       text-align: center;
     }
 
-    .btn-go {
+    .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, var(--cobalt), var(--violet));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border: none;
-      padding: 16px 28px;
-      font-size: 16px;
+      padding: 15px 26px;
+      font-size: 15.5px;
       font-weight: 700;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.42);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .btn-go:hover {
+    .btn-primary:hover {
       transform: translateY(-2px);
       filter: brightness(1.05);
     }
 
-    .btn-go:active {
-      transform: scale(0.99);
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 13px;
+      cursor: pointer;
     }
 
-    /* Split Test View */
+    /* Split Test */
     .split {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
 
@@ -274,27 +350,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px;
+      padding: 26px;
       box-shadow: var(--shadow);
     }
 
     .passage-sticky {
       position: sticky;
-      top: 84px;
+      top: 82px;
       max-height: calc(100vh - 165px);
       overflow-y: auto;
     }
 
-    .passage-top {
+    .passage-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .tool-btn {
+    .mini-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--ink);
@@ -305,20 +383,20 @@
       cursor: pointer;
     }
 
-    .passage-content h2 {
+    .passage-text h2 {
       margin: 0 0 14px;
-      font-size: 23px;
+      font-size: 22px;
       letter-spacing: -0.02em;
     }
 
-    .passage-content p {
-      margin: 0 0 16px;
+    .passage-text p {
+      margin: 0 0 15px;
       font-size: 16px;
       line-height: 1.68;
     }
 
     mark.hl {
-      background: var(--mark-bg);
+      background: var(--mark);
       color: inherit;
       padding: 1px 4px;
       border-radius: 4px;
@@ -339,33 +417,57 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
 
+    /* Notes drawer */
+    .notes-box {
+      display: none;
+      margin-bottom: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .notes-box.open { display: block; }
+
+    .notes-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px;
+      resize: vertical;
+      outline: none;
+    }
+
     /* Questions */
-    .q-box {
+    .q-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 15px;
-      transition: border-color 0.2s, transform 0.2s;
+      padding: 17px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
     }
 
-    .q-box.done {
-      border-color: var(--cobalt);
-    }
+    .q-card.done { border-color: var(--accent); }
 
-    .q-prompt {
-      margin: 0 0 13px;
+    .q-text {
+      margin: 0 0 12px;
       font-size: 15px;
       line-height: 1.5;
     }
 
-    .choice-grid {
+    .opts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .choice-pill {
+    .opt-pill {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -380,20 +482,17 @@
       user-select: none;
     }
 
-    .choice-pill input { display: none; }
+    .opt-pill input { display: none; }
+    .opt-pill:hover { border-color: var(--accent); }
 
-    .choice-pill:hover {
-      border-color: var(--cobalt);
-    }
-
-    .choice-pill:has(input:checked) {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
+    .opt-pill:has(input:checked) {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.42);
     }
 
-    /* Floating Jump Bar */
+    /* Bottom Navigator */
     .jump-bar {
       display: none;
       position: fixed;
@@ -410,7 +509,7 @@
       gap: 7px;
     }
 
-    .jump-btn {
+    .j-btn {
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -422,62 +521,102 @@
       cursor: pointer;
     }
 
-    .jump-btn.filled {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
+    .j-btn.filled {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
-    /* Result View */
-    .result-box {
-      max-width: 780px;
-      margin: 24px auto;
-    }
+    /* Results */
+    .result-wrap { max-width: 800px; margin: 22px auto; }
 
-    .result-hero {
+    .result-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .metric-tile {
+    .tile {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 18px;
       text-align: center;
     }
 
-    .metric-label {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
+    .tile-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .tile-val { font-size: 30px; font-weight: 800; color: var(--accent); margin-top: 4px; }
+    .tile-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-    .metric-val {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--cobalt);
-      letter-spacing: -0.02em;
-    }
-
-    .metric-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .review-row {
-      padding: 15px 18px;
-      border-radius: 16px;
-      margin-bottom: 11px;
+    .rev-item {
+      padding: 14px 16px;
+      border-radius: 15px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
     }
 
-    .review-row.good { background: var(--ok-bg); color: var(--ok-ink); }
-    .review-row.bad { background: var(--bad-bg); color: var(--bad-ink); }
+    .rev-item.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .rev-item.bad { background: var(--bad-bg); color: var(--bad-ink); }
+
+    /* Admin Modal / Drawer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    table.log-table th, table.log-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 70px;
+      right: 24px;
+      background: #18181B;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s;
+      z-index: 500;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     canvas#fx {
       position: fixed;
@@ -489,60 +628,77 @@
     @media (max-width: 860px) {
       .split { grid-template-columns: 1fr; }
       .passage-sticky { position: static; max-height: none; }
-      .meta-cards, .result-hero { grid-template-columns: 1fr; }
+      .inputs-grid, .stats-3, .result-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <div class="top-progress-track"><div class="top-progress-fill" id="topBarFill"></div></div>
   <canvas id="fx"></canvas>
   <div id="hlPop" onclick="makeHighlight()">Mark</div>
+  <div class="toast" id="toast">Скопировано!</div>
 
   <header class="header">
-    <div class="logo">
-      <span class="logo-badge">IELTS</span>
-      <span>Reading Lab</span>
+    <div class="brand">
+      <span class="brand-badge">IELTS</span>
+      <span>Reading Studio</span>
+      <span class="student-chip" id="studentHeaderChip"></span>
     </div>
-    <div class="header-right">
-      <div class="countdown-chip" id="timerChip">
+
+    <div class="header-actions">
+      <div class="timer-pill" id="timerPill">
         <span>⏳</span>
         <span id="clock">10:00</span>
       </div>
-      <button type="button" class="theme-btn" onclick="switchTheme()" id="themeBtn">🌙 Dark</button>
+      <button type="button" class="ghost-btn" onclick="openAdmin()" title="Журнал результатов">📊 Admin</button>
+      <button type="button" class="ghost-btn" onclick="toggleSound()" id="soundBtn" title="Звук">🔊</button>
+      <button type="button" class="ghost-btn" onclick="switchTheme()" id="themeBtn">🌙 Dark</button>
     </div>
   </header>
 
   <!-- 1. START VIEW -->
   <section class="view active" id="startView">
-    <div class="start-box">
-      <div class="pill-top">Author: [Твоё имя и фамилия] • Group [Твоя группа]</div>
-      <h1>IELTS Reading Test</h1>
-      <p class="start-desc">
-        У тебя будет ровно <b>10 минут</b> на чтение текста и ответы на 7 вопросов формата <b>True / False / Not Given</b>. В конце ты увидишь свой результат и примерный балл IELTS.
+    <div class="start-card">
+      <div class="pill">Author: [Твоё имя и фамилия] • Group [Твоя группа]</div>
+      <h1>IELTS Reading Practice</h1>
+      <p class="lead">
+        Введи своё имя, нажми старт и пройди тест за <b>10 минут</b>. В конце появится примерный балл IELTS, разбор всех 7 вопросов и готовый отчёт.
       </p>
 
-      <div class="meta-cards">
-        <div class="meta-card">
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="studentNameInput">Имя студента *</label>
+          <input type="text" id="studentNameInput" placeholder="Например: Айбек / Student Name" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="studentGroupInput">Группа (необязательно)</label>
+          <input type="text" id="studentGroupInput" placeholder="Например: ENG-24" maxlength="25" />
+        </div>
+      </div>
+
+      <div class="stats-3">
+        <div class="stat-box">
           <strong>10:00</strong>
           <span>Time Limit</span>
         </div>
-        <div class="meta-card">
+        <div class="stat-box">
           <strong>7</strong>
           <span>Questions</span>
         </div>
-        <div class="meta-card">
+        <div class="stat-box">
           <strong>Band 4.0–9.0</strong>
           <span>Estimated Score</span>
         </div>
       </div>
 
-      <div class="legend">
-        <div><span class="tag-tfng">TRUE</span><span>Утверждение полностью совпадает с текстом.</span></div>
-        <div><span class="tag-tfng">FALSE</span><span>Утверждение прямо противоречит тексту.</span></div>
-        <div><span class="tag-tfng">NOT GIVEN</span><span>В тексте нет информации для проверки.</span></div>
+      <div class="rules-box">
+        <div class="rule-line"><span class="tfng-tag">TRUE</span><span>Утверждение полностью соответствует тексту.</span></div>
+        <div class="rule-line"><span class="tfng-tag">FALSE</span><span>Утверждение прямо противоречит тексту.</span></div>
+        <div class="rule-line"><span class="tfng-tag">NOT GIVEN</span><span>В тексте нет информации для проверки.</span></div>
       </div>
 
-      <button type="button" class="btn-go" onclick="beginTest()">Начать тест (10:00)</button>
+      <button type="button" class="btn-primary" onclick="beginTest()">Начать тест (10:00)</button>
     </div>
   </section>
 
@@ -550,15 +706,21 @@
   <section class="view" id="testView">
     <div class="split">
       <article class="panel passage-sticky">
-        <div class="passage-top">
-          <span class="pill-top" style="margin:0;">Reading Passage</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="tool-btn" onclick="zoomText(-1)">A−</button>
-            <button type="button" class="tool-btn" onclick="zoomText(1)">A+</button>
-            <button type="button" class="tool-btn" onclick="clearMarks()">Clear</button>
+        <div class="passage-bar">
+          <span class="pill" style="margin:0;">Reading Passage</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="mini-btn" onclick="zoomText(-1)">A−</button>
+            <button type="button" class="mini-btn" onclick="zoomText(1)">A+</button>
+            <button type="button" class="mini-btn" onclick="toggleNotes()">📝 Notes</button>
+            <button type="button" class="mini-btn" onclick="clearMarks()">Clear</button>
           </div>
         </div>
-        <div class="passage-content" id="passageBox">
+
+        <div class="notes-box" id="notesBox">
+          <textarea id="notesArea" placeholder="Быстрые заметки по тексту..."></textarea>
+        </div>
+
+        <div class="passage-text" id="passageBox">
           <h2>[Заголовок твоего текста]</h2>
           <p>[Первый абзац твоего текста...]</p>
           <p>[Второй абзац твоего текста...]</p>
@@ -567,116 +729,172 @@
       </article>
 
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <h3 style="margin:0; font-size:20px;">Questions 1–7</h3>
-          <span class="pill-top" style="margin:0;" id="answeredCount">0 / 7 answered</span>
+          <span class="pill" style="margin:0;" id="answeredCount">0 / 7 answered</span>
         </div>
 
         <form id="testForm">
-          <div class="q-box" id="qbox-1">
-            <p class="q-prompt"><b>1.</b> [Текст первого утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q1" value="TRUE" onchange="markAnswered(1)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q1" value="FALSE" onchange="markAnswered(1)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q1" value="NOT GIVEN" onchange="markAnswered(1)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-1">
+            <p class="q-text"><b>1.</b> [Текст первого утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q1" value="TRUE" onchange="markAnswered(1)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q1" value="FALSE" onchange="markAnswered(1)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q1" value="NOT GIVEN" onchange="markAnswered(1)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-2">
-            <p class="q-prompt"><b>2.</b> [Текст второго утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q2" value="TRUE" onchange="markAnswered(2)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q2" value="FALSE" onchange="markAnswered(2)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q2" value="NOT GIVEN" onchange="markAnswered(2)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-2">
+            <p class="q-text"><b>2.</b> [Текст второго утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q2" value="TRUE" onchange="markAnswered(2)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q2" value="FALSE" onchange="markAnswered(2)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q2" value="NOT GIVEN" onchange="markAnswered(2)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-3">
-            <p class="q-prompt"><b>3.</b> [Текст третьего утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q3" value="TRUE" onchange="markAnswered(3)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q3" value="FALSE" onchange="markAnswered(3)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q3" value="NOT GIVEN" onchange="markAnswered(3)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-3">
+            <p class="q-text"><b>3.</b> [Текст третьего утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q3" value="TRUE" onchange="markAnswered(3)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q3" value="FALSE" onchange="markAnswered(3)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q3" value="NOT GIVEN" onchange="markAnswered(3)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-4">
-            <p class="q-prompt"><b>4.</b> [Текст четвёртого утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q4" value="TRUE" onchange="markAnswered(4)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q4" value="FALSE" onchange="markAnswered(4)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q4" value="NOT GIVEN" onchange="markAnswered(4)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-4">
+            <p class="q-text"><b>4.</b> [Текст четвёртого утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q4" value="TRUE" onchange="markAnswered(4)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q4" value="FALSE" onchange="markAnswered(4)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q4" value="NOT GIVEN" onchange="markAnswered(4)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-5">
-            <p class="q-prompt"><b>5.</b> [Текст пятого утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q5" value="TRUE" onchange="markAnswered(5)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q5" value="FALSE" onchange="markAnswered(5)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q5" value="NOT GIVEN" onchange="markAnswered(5)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-5">
+            <p class="q-text"><b>5.</b> [Текст пятого утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q5" value="TRUE" onchange="markAnswered(5)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q5" value="FALSE" onchange="markAnswered(5)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q5" value="NOT GIVEN" onchange="markAnswered(5)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-6">
-            <p class="q-prompt"><b>6.</b> [Текст шестого утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q6" value="TRUE" onchange="markAnswered(6)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q6" value="FALSE" onchange="markAnswered(6)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q6" value="NOT GIVEN" onchange="markAnswered(6)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-6">
+            <p class="q-text"><b>6.</b> [Текст шестого утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q6" value="TRUE" onchange="markAnswered(6)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q6" value="FALSE" onchange="markAnswered(6)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q6" value="NOT GIVEN" onchange="markAnswered(6)">NOT GIVEN</label>
             </div>
           </div>
 
-          <div class="q-box" id="qbox-7">
-            <p class="q-prompt"><b>7.</b> [Текст седьмого утверждения]</p>
-            <div class="choice-grid">
-              <label class="choice-pill"><input type="radio" name="q7" value="TRUE" onchange="markAnswered(7)">TRUE</label>
-              <label class="choice-pill"><input type="radio" name="q7" value="FALSE" onchange="markAnswered(7)">FALSE</label>
-              <label class="choice-pill"><input type="radio" name="q7" value="NOT GIVEN" onchange="markAnswered(7)">NOT GIVEN</label>
+          <div class="q-card" id="qcard-7">
+            <p class="q-text"><b>7.</b> [Текст седьмого утверждения]</p>
+            <div class="opts">
+              <label class="opt-pill"><input type="radio" name="q7" value="TRUE" onchange="markAnswered(7)">TRUE</label>
+              <label class="opt-pill"><input type="radio" name="q7" value="FALSE" onchange="markAnswered(7)">FALSE</label>
+              <label class="opt-pill"><input type="radio" name="q7" value="NOT GIVEN" onchange="markAnswered(7)">NOT GIVEN</label>
             </div>
           </div>
 
-          <button type="button" class="btn-go" style="margin-top:8px;" onclick="endTest(false)">Завершить и узнать балл</button>
+          <button type="button" class="btn-primary" style="margin-top:8px;" onclick="endTest(false)">Завершить и узнать балл</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Jump Bar -->
+  <!-- Floating Jump Bar -->
   <div class="jump-bar" id="jumpBar">
-    <button type="button" class="jump-btn" id="jb-1" onclick="goQ(1)">1</button>
-    <button type="button" class="jump-btn" id="jb-2" onclick="goQ(2)">2</button>
-    <button type="button" class="jump-btn" id="jb-3" onclick="goQ(3)">3</button>
-    <button type="button" class="jump-btn" id="jb-4" onclick="goQ(4)">4</button>
-    <button type="button" class="jump-btn" id="jb-5" onclick="goQ(5)">5</button>
-    <button type="button" class="jump-btn" id="jb-6" onclick="goQ(6)">6</button>
-    <button type="button" class="jump-btn" id="jb-7" onclick="goQ(7)">7</button>
+    <button type="button" class="j-btn" id="jb-1" onclick="goQ(1)">1</button>
+    <button type="button" class="j-btn" id="jb-2" onclick="goQ(2)">2</button>
+    <button type="button" class="j-btn" id="jb-3" onclick="goQ(3)">3</button>
+    <button type="button" class="j-btn" id="jb-4" onclick="goQ(4)">4</button>
+    <button type="button" class="j-btn" id="jb-5" onclick="goQ(5)">5</button>
+    <button type="button" class="j-btn" id="jb-6" onclick="goQ(6)">6</button>
+    <button type="button" class="j-btn" id="jb-7" onclick="goQ(7)">7</button>
   </div>
 
   <!-- 3. RESULT VIEW -->
   <section class="view" id="resultView">
-    <div class="panel result-box">
-      <h2 style="margin:0 0 18px; text-align:center;">Итог теста</h2>
+    <div class="panel result-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <h2 style="margin:0;">Итог теста</h2>
+        <button type="button" class="btn-soft" onclick="copyReport()">📋 Скопировать отчёт</button>
+      </div>
 
-      <div class="result-hero">
-        <div class="metric-tile">
-          <div class="metric-label">Примерный балл IELTS</div>
-          <div class="metric-val" id="bandOut">Band 6.0</div>
-          <div class="metric-sub" id="bandComment">Хороший уровень</div>
+      <div class="result-grid">
+        <div class="tile">
+          <div class="tile-lbl">Примерный IELTS Band</div>
+          <div class="tile-val" id="bandOut">Band 6.0</div>
+          <div class="tile-sub" id="bandNote">Хороший уровень</div>
         </div>
-        <div class="metric-tile">
-          <div class="metric-label">Правильных ответов</div>
-          <div class="metric-val" id="scoreOut">0 / 7</div>
-          <div class="metric-sub" id="timeOut">Потрачено: 00:00</div>
+        <div class="tile">
+          <div class="tile-lbl">Правильных ответов</div>
+          <div class="tile-val" id="scoreOut">0 / 7</div>
+          <div class="tile-sub" id="accOut">Точность: 0%</div>
+        </div>
+        <div class="tile">
+          <div class="tile-lbl">Время</div>
+          <div class="tile-val" id="timeOut">00:00</div>
+          <div class="tile-sub" id="studentSummaryOut">Студент</div>
         </div>
       </div>
 
       <h3 style="margin:0 0 12px;">Разбор ответов</h3>
       <div id="reviewBox"></div>
 
-      <button type="button" class="btn-go" style="margin-top:20px;" onclick="resetAll()">Пройти заново</button>
+      <button type="button" class="btn-primary" style="margin-top:20px;" onclick="resetAll()">Пройти заново</button>
     </div>
   </section>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdmin()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">📊 Журнал результатов (Admin)</h3>
+        <button type="button" class="mini-btn" onclick="closeAdmin()">✕</button>
+      </div>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Сохраняются попытки, выполненные в этом браузере. Можно скопировать сводку или очистить список.
+      </p>
+
+      <div class="stats-3" style="margin-bottom:14px;">
+        <div class="stat-box">
+          <strong id="admTotal">0</strong>
+          <span>Попыток</span>
+        </div>
+        <div class="stat-box">
+          <strong id="admAvg">0.0</strong>
+          <span>Средний балл / 7</span>
+        </div>
+        <div class="stat-box">
+          <strong id="admBest">0 / 7</strong>
+          <span>Лучший результат</span>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn-soft" onclick="copyAllLogs()">📋 Скопировать сводку</button>
+        <button type="button" class="mini-btn" onclick="clearLogs()">🗑 Очистить журнал</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Имя</th>
+              <th>Группа</th>
+              <th>Счёт</th>
+              <th>Band</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Правильные ответы: "TRUE", "FALSE" или "NOT GIVEN"
@@ -701,10 +919,46 @@
       "7. [Текст седьмого утверждения]"
     ];
 
-    const TOTAL_SECONDS = 10 * 60; // 10 минут
+    const TOTAL_SECONDS = 10 * 60;
+    const STORAGE_KEY = "ielts_reading_max_logs_v1";
+
     let leftSec = TOTAL_SECONDS;
-    let intervalId = null;
+    let timerId = null;
     let fontPx = 16;
+    let soundOn = true;
+    let lastReportText = "";
+    let currentStudent = { name: "Anonymous", group: "-" };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function playTone(freq = 520, dur = 0.08) {
+      if (!soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+      showToast(soundOn ? "Звук включён" : "Звук выключен");
+    }
 
     function switchTheme() {
       document.body.classList.toggle("dark");
@@ -726,43 +980,63 @@
     }
 
     function beginTest() {
-      leftSec = TOTAL_SECONDS;
-      const chip = document.getElementById("timerChip");
-      const clock = document.getElementById("clock");
-      chip.classList.remove("urgent");
-      clock.textContent = fmt(leftSec);
-      chip.style.display = "flex";
+      const rawName = document.getElementById("studentNameInput").value.trim();
+      const rawGroup = document.getElementById("studentGroupInput").value.trim();
+      if (!rawName) {
+        document.getElementById("studentNameInput").focus();
+        showToast("Введи имя перед стартом");
+        return;
+      }
 
-      clearInterval(intervalId);
-      intervalId = setInterval(() => {
+      currentStudent = { name: rawName, group: rawGroup || "—" };
+      const chip = document.getElementById("studentHeaderChip");
+      chip.textContent = `${currentStudent.name} (${currentStudent.group})`;
+      chip.style.display = "inline-flex";
+
+      leftSec = TOTAL_SECONDS;
+      const tPill = document.getElementById("timerPill");
+      const clock = document.getElementById("clock");
+      tPill.classList.remove("urgent");
+      clock.textContent = fmt(leftSec);
+      tPill.style.display = "flex";
+      document.getElementById("topBarFill").style.width = "0%";
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
         leftSec--;
         clock.textContent = fmt(leftSec);
-        if (leftSec <= 60) chip.classList.add("urgent");
-        if (leftSec <= 0) {
-          endTest(true);
-        }
+        if (leftSec <= 60) tPill.classList.add("urgent");
+        if (leftSec <= 0) endTest(true);
       }, 1000);
 
+      playTone(620, 0.1);
       showView("testView");
     }
 
     function markAnswered(n) {
-      document.getElementById(`qbox-${n}`).classList.add("done");
+      playTone(540, 0.06);
+      document.getElementById(`qcard-${n}`).classList.add("done");
       document.getElementById(`jb-${n}`).classList.add("filled");
+
       let done = 0;
       for (let i = 1; i <= 7; i++) {
         if (document.querySelector(`input[name="q${i}"]:checked`)) done++;
       }
       document.getElementById("answeredCount").textContent = `${done} / 7 answered`;
+      document.getElementById("topBarFill").style.width = `${(done / 7) * 100}%`;
     }
 
     function goQ(n) {
-      document.getElementById(`qbox-${n}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById(`qcard-${n}`).scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function zoomText(delta) {
       fontPx = Math.min(22, Math.max(14, fontPx + delta));
       document.querySelectorAll("#passageBox p").forEach(p => p.style.fontSize = fontPx + "px");
+    }
+
+    function toggleNotes() {
+      document.getElementById("notesBox").classList.toggle("open");
     }
 
     // Highlighter
@@ -778,7 +1052,7 @@
       const range = sel.getRangeAt(0);
       if (passageBox.contains(range.commonAncestorContainer)) {
         const r = range.getBoundingClientRect();
-        hlPop.style.left = `${r.left + r.width / 2 - 28}px`;
+        hlPop.style.left = `${r.left + r.width / 2 - 26}px`;
         hlPop.style.top = `${r.top - 34}px`;
         hlPop.style.display = "block";
       } else {
@@ -794,9 +1068,7 @@
       mark.className = "hl";
       mark.title = "Нажми, чтобы убрать выделение";
       mark.onclick = function () { this.replaceWith(...this.childNodes); };
-      try {
-        range.surroundContents(mark);
-      } catch (_) {}
+      try { range.surroundContents(mark); } catch (_) {}
       sel.removeAllRanges();
       hlPop.style.display = "none";
     }
@@ -805,23 +1077,25 @@
       document.querySelectorAll("mark.hl").forEach(m => m.replaceWith(...m.childNodes));
     }
 
-    function calcIeltsBand(score) {
-      const table = {
-        7: ["Band 9.0", "Уверенный уровень владения"],
-        6: ["Band 8.0", "Очень хороший результат"],
-        5: ["Band 7.0", "Хороший рабочий уровень"],
-        4: ["Band 6.0", "Базовый уверенный уровень"],
-        3: ["Band 5.0", "Есть над чем поработать"],
+    function calcBand(score) {
+      const map = {
+        7: ["Band 9.0", "Уверенный уровень"],
+        6: ["Band 8.0", "Отличный результат"],
+        5: ["Band 7.0", "Хороший уровень"],
+        4: ["Band 6.0", "Базовый уверенный"],
+        3: ["Band 5.0", "Средний уровень"],
         2: ["Band 4.5", "Начальный уровень"],
-        1: ["Band 4.0", "Стоит перечитать текст внимательнее"],
+        1: ["Band 4.0", "Нужна практика"],
         0: ["Band 3.5", "Попробуй ещё раз"]
       };
-      return table[score] || ["Band 6.0", ""];
+      return map[score] || ["Band 6.0", ""];
     }
 
-    function endTest(timeExpired) {
-      clearInterval(intervalId);
-      const spent = TOTAL_SECONDS - Math.max(0, leftSec);
+    function endTest(expired) {
+      clearInterval(timerId);
+      playTone(760, 0.14);
+
+      const spentSec = TOTAL_SECONDS - Math.max(0, leftSec);
       let score = 0;
       const reviewBox = document.getElementById("reviewBox");
       reviewBox.innerHTML = "";
@@ -835,33 +1109,110 @@
         if (ok) score++;
 
         const row = document.createElement("div");
-        row.className = `review-row ${ok ? "good" : "bad"}`;
+        row.className = `rev-item ${ok ? "ok" : "bad"}`;
         row.innerHTML = `
-          <div style="font-weight:800; font-size:12.5px; margin-bottom:4px;">${ok ? "✓ Верно" : "✕ Ошибка"}</div>
-          <div style="font-size:14.5px; margin-bottom:6px;">${questionList[i - 1]}</div>
-          <div style="font-size:12.5px;">Твой ответ: <b>${userAns}</b> • Правильный: <b>${rightAns}</b></div>
+          <div style="font-weight:800; font-size:12px; margin-bottom:4px;">${ok ? "✓ Верно" : "✕ Ошибка"}</div>
+          <div style="font-size:14.5px; margin-bottom:5px;">${questionList[i - 1]}</div>
+          <div style="font-size:12.5px;">Ответ: <b>${userAns}</b> • Ключ: <b>${rightAns}</b></div>
         `;
         reviewBox.appendChild(row);
       }
 
-      const [band, comment] = calcIeltsBand(score);
+      const [band, note] = calcBand(score);
+      const acc = Math.round((score / 7) * 100);
+      const spentStr = (expired ? "Время вышло • " : "") + fmt(spentSec);
+
       document.getElementById("bandOut").textContent = band;
-      document.getElementById("bandComment").textContent = comment;
+      document.getElementById("bandNote").textContent = note;
       document.getElementById("scoreOut").textContent = `${score} / 7`;
-      document.getElementById("timeOut").textContent =
-        (timeExpired ? "Время вышло • " : "Потрачено: ") + fmt(spent);
+      document.getElementById("accOut").textContent = `Точность: ${acc}%`;
+      document.getElementById("timeOut").textContent = fmt(spentSec);
+      document.getElementById("studentSummaryOut").textContent = `${currentStudent.name} (${currentStudent.group})`;
+
+      lastReportText =
+        `IELTS Reading Report\n` +
+        `Student: ${currentStudent.name} | Group: ${currentStudent.group}\n` +
+        `Score: ${score}/7 (${acc}%) | Est. Band: ${band}\n` +
+        `Time: ${spentStr}`;
+
+      saveLog({
+        name: currentStudent.name,
+        group: currentStudent.group,
+        score,
+        band,
+        time: fmt(spentSec)
+      });
 
       showView("resultView");
       if (score >= 5) burst();
     }
 
+    function copyReport() {
+      navigator.clipboard.writeText(lastReportText).then(() => showToast("Отчёт скопирован"));
+    }
+
     function resetAll() {
       document.getElementById("testForm").reset();
-      document.querySelectorAll(".q-box").forEach(b => b.classList.remove("done"));
-      document.querySelectorAll(".jump-btn").forEach(b => b.classList.remove("filled"));
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("done"));
+      document.querySelectorAll(".j-btn").forEach(b => b.classList.remove("filled"));
       document.getElementById("answeredCount").textContent = "0 / 7 answered";
+      document.getElementById("topBarFill").style.width = "0%";
       clearMarks();
       beginTest();
+    }
+
+    // Admin logs in localStorage
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch (_) { return []; }
+    }
+
+    function saveLog(entry) {
+      const logs = getLogs();
+      logs.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function openAdmin() {
+      const logs = getLogs();
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = "";
+
+      if (!logs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Пока нет записей</td></tr>`;
+      } else {
+        logs.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><b>${r.name}</b></td><td>${r.group}</td><td>${r.score} / 7</td><td>${r.band}</td><td>${r.time}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const total = logs.length;
+      const avg = total ? (logs.reduce((s, x) => s + x.score, 0) / total).toFixed(1) : "0.0";
+      const best = total ? Math.max(...logs.map(x => x.score)) : 0;
+
+      document.getElementById("admTotal").textContent = total;
+      document.getElementById("admAvg").textContent = avg;
+      document.getElementById("admBest").textContent = `${best} / 7`;
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function copyAllLogs() {
+      const logs = getLogs();
+      if (!logs.length) return showToast("Журнал пуст");
+      const text = logs.map((r, i) => `${i + 1}. ${r.name} (${r.group}) — ${r.score}/7, ${r.band}, ${r.time}`).join("\n");
+      navigator.clipboard.writeText(text).then(() => showToast("Сводка скопирована"));
+    }
+
+    function clearLogs() {
+      localStorage.removeItem(STORAGE_KEY);
+      openAdmin();
+      showToast("Журнал очищен");
     }
 
     function burst() {
@@ -870,7 +1221,7 @@
       c.width = window.innerWidth;
       c.height = window.innerHeight;
       const palette = ["#2563EB", "#7C3AED", "#38BDF8", "#10B981", "#F59E0B"];
-      const dots = Array.from({ length: 75 }, () => ({
+      const dots = Array.from({ length: 80 }, () => ({
         x: Math.random() * c.width,
         y: Math.random() * -c.height,
         r: Math.random() * 5 + 3,
